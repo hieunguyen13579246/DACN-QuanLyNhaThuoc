@@ -58,11 +58,11 @@ BEGIN
     SET @lt  = (@li - 1) % 3;
 
     -- Phân bổ hạn dùng:
-    -- @lt = 0: Lô cũ (thuốc 1-20: đã hết hạn; thuốc 21-40: <=30 ngày; thuốc 41-60: 31-60 ngày)
+    -- @lt = 0: Lô cũ (thuốc 1-20: còn 30 ngày MUC_30; thuốc 21-40: <=30 ngày; thuốc 41-60: 31-60 ngày)
     -- @lt = 1: Lô cận hạn (61-90 ngày hoặc 31-60 ngày)
     -- @lt = 2: Lô hạn dài (8-18 tháng) phục vụ bán FEFO bình thường
     SET @han = CASE
-        WHEN @lt = 0 AND @tid <= 20 THEN DATEADD(DAY, -15 - (@tid % 15), @today)  -- DA_HET_HAN
+        WHEN @lt = 0 AND @tid <= 20 THEN DATEADD(DAY,  30, @today)                 -- MUC_30 (còn 30 ngày)
         WHEN @lt = 0 AND @tid <= 40 THEN DATEADD(DAY,  10 + (@tid % 18), @today)  -- MUC_30
         WHEN @lt = 0                THEN DATEADD(DAY,  35 + (@tid % 20), @today)  -- MUC_60
         WHEN @lt = 1 AND @tid <= 30 THEN DATEADD(DAY,  65 + (@tid % 22), @today)  -- MUC_90
