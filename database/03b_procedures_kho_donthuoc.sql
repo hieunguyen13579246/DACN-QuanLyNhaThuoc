@@ -158,12 +158,15 @@ BEGIN
         IF @nha_thuoc_nguon_id = @nha_thuoc_dich_id
             THROW 50012, N'Nhà thuốc nguồn và đích phải khác nhau.', 1;
 
-        -- Chỉ THUKHO của nhà thuốc nguồn
+        -- Cho phép THUKHO hoặc QUANLY của nhà thuốc nguồn, hoặc QUANTRI toàn chuỗi tạo phiếu điều chuyển
         DECLARE @vt NVARCHAR(10), @nt_u INT;
         SELECT @vt = vai_tro, @nt_u = nha_thuoc_id
         FROM NguoiDung WHERE id = @nguoi_lap_id AND kich_hoat = 1;
-        IF @vt <> N'THUKHO' OR @nt_u <> @nha_thuoc_nguon_id
-            THROW 50011, N'Chỉ THUKHO của nhà thuốc nguồn mới được tạo phiếu điều chuyển.', 1;
+        IF NOT (
+            @vt = N'QUANTRI'
+            OR (@vt IN (N'THUKHO', N'QUANLY') AND @nt_u = @nha_thuoc_nguon_id)
+        )
+            THROW 50011, N'Chỉ Thủ kho, Quản lý của nhà thuốc nguồn hoặc Quản trị chuỗi mới được tạo phiếu điều chuyển.', 1;
 
         -- Parse JSON [{lo_thuoc_id, so_luong}]
         DECLARE @items TABLE (lo_thuoc_id INT NOT NULL, so_luong INT NOT NULL);
@@ -241,11 +244,15 @@ BEGIN
         IF @ly_do IS NULL OR @ly_do NOT IN (N'HET_HAN', N'HU_HONG', N'THU_HOI', N'KHAC')
             THROW 50010, N'Lý do xuất hủy không hợp lệ. Chọn: HET_HAN, HU_HONG, THU_HOI, KHAC.', 1;
 
+        -- Cho phép THUKHO hoặc QUANLY của nhà thuốc đó, hoặc QUANTRI toàn chuỗi tạo phiếu xuất hủy
         DECLARE @vt NVARCHAR(10), @nt_u INT;
         SELECT @vt = vai_tro, @nt_u = nha_thuoc_id
         FROM NguoiDung WHERE id = @nguoi_lap_id AND kich_hoat = 1;
-        IF @vt <> N'THUKHO' OR @nt_u <> @nha_thuoc_id
-            THROW 50011, N'Chỉ THUKHO của nhà thuốc này mới được tạo phiếu xuất hủy.', 1;
+        IF NOT (
+            @vt = N'QUANTRI'
+            OR (@vt IN (N'THUKHO', N'QUANLY') AND @nt_u = @nha_thuoc_id)
+        )
+            THROW 50011, N'Chỉ Thủ kho, Quản lý của nhà thuốc này hoặc Quản trị chuỗi mới được tạo phiếu xuất hủy.', 1;
 
         DECLARE @items TABLE (lo_thuoc_id INT NOT NULL, so_luong INT NOT NULL);
         INSERT INTO @items (lo_thuoc_id, so_luong)

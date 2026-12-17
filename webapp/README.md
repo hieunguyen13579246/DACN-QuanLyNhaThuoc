@@ -1,4 +1,4 @@
-# IS009 – Hệ thống Quản lý Chuỗi Nhà thuốc và Phân tích Nhu cầu Dược phẩm theo Khu vực (có Quét mã vạch)
+# IS009 – Hệ thống Quản lý Chuỗi Nhà thuốc và Phân tích Nhu cầu Dược phẩm theo Khu vực
 
 Ứng dụng Web quản lý vận hành chuỗi nhà thuốc đạt chuẩn GPP, kiểm soát tồn kho theo lô – hạn dùng (**FEFO – First Expired, First Out**), quản lý bán thuốc kê đơn (Rx), điều chuyển nội bộ, cảnh báo chủ động, quét mã vạch đa chế độ và kết xuất báo cáo phân tích nhu cầu dược phẩm theo khu vực địa lý ra biểu mẫu **Microsoft Excel (`.xlsx`)** chuẩn thực tế.
 

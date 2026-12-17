@@ -26,12 +26,12 @@ actor "Quản trị\nchuỗi" as QT
 actor "Thiết bị quét" as SC
 
 rectangle "IS009 – Quản lý Chuỗi Nhà thuốc" {
-  usecase "UC-G1\nDanh mục & Mã vạch" as G1
-  usecase "UC-G2\nBán hàng" as G2
-  usecase "UC-G3\nĐơn thuốc & Khách hàng" as G3
-  usecase "UC-G4\nQuản lý kho" as G4
-  usecase "UC-G5\nCảnh báo & Thống kê" as G5
-  usecase "UC-G6\nQuản trị hệ thống" as G6
+  usecase "Quản lý Danh mục & Mã vạch" as G1
+  usecase "Bán hàng" as G2
+  usecase "Đơn thuốc & Khách hàng" as G3
+  usecase "Quản lý kho" as G4
+  usecase "Cảnh báo & Thống kê" as G5
+  usecase "Quản lý Hệ thống" as G6
 }
 
 DS --> G2
